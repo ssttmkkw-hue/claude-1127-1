@@ -1,0 +1,12 @@
+{
+  "name": "弹弓大作战",
+  "short_name": "弹弓大作战",
+  "start_url": "./index.html?mode=lock",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#7ec8f0",
+  "theme_color": "#7ec8f0",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="css">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 禁止缩放、铺满刘海屏 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>弹弓大作战</title>
+
+  <!-- 方案 E：国产浏览器私有 meta（UC / QQ 浏览器旧版 X5 内核），新内核大多已忽略，留着无害 -->
+  <meta name="screen-orientation" content="landscape" />
+  <meta name="x5-orientation" content="landscape" />
+  <meta name="full-screen" content="yes" />
+  <meta name="x5-fullscreen" content="true" />
+
+  <!-- 方案 D：PWA 清单，"添加到主屏幕"后以横屏启动 -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#7ec8f0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 游戏本体 -->
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <span id="hud-level">第 1 关</span>
+        <span id="hud-score">0</span>
+      </div>
+      <div class="hud-right">
+        <button id="btn-restart" class="icon-btn" title="重玩"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>
+        <button id="btn-menu" class="icon-btn" title="菜单"><svg viewBox="0 0 24 24" width="20" height="20" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+
+    <!-- 开始 / 结算面板 -->
+    <div id="panel" class="panel show">
+      <div class="panel-card">
+        <h1 id="panel-title">弹弓大作战</h1>
+        <p id="panel-sub">拖动弹弓上的小鸟，松手发射，把绿泡泡怪全部打倒！</p>
+        <div id="panel-stars" class="stars"></div>
+        <div class="panel-btns" id="panel-btns">
+          <button class="btn primary" id="btn-start">开始游戏</button>
+        </div>
+        <div class="mode-switch" id="mode-switch">
+          横屏方案：
+          <a href="?mode=css" data-mode="css">A 纯CSS</a>
+          <a href="?mode=js" data-mode="js">B JS检测+暂停</a>
+          <a href="?mode=lock" data-mode="lock">C 全屏锁定</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+
+  <!-- 竖屏提示层 -->
+  <div id="rotate-tip">
+    <div class="phone"><div class="phone-screen"></div></div>
+    <h2>请横屏游玩</h2>
+    <p>将手机旋转至横屏，并关闭"竖排方向锁定"</p>
+    <button class="btn primary" id="btn-lock" hidden>一键全屏横屏</button>
+    <small id="tip-mode"></small>
+  </div>
+
+  <script src="vendor/matter.min.js"></script>
+  <script src="js/orientation.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
