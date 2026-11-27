@@ -345,8 +345,9 @@
 
   // ---------- 输入 ----------
   function toWorld(e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left - view.offX) / view.scale, y: (e.clientY - r.top - view.offY) / view.scale };
+    // #app 铺满视口；被 CSS 旋转时需把屏幕坐标换算回 #app 内坐标
+    const l = LandscapeGuard.toLocal(e.clientX, e.clientY);
+    return { x: (l.x - view.offX) / view.scale, y: (l.y - view.offY) / view.scale };
   }
   function inputAllowed() {
     return state === 'play' && !LandscapeGuard.isBlocked();
@@ -416,18 +417,19 @@
   // 竖屏：取消瞄准（游戏循环里也会暂停）
   LandscapeGuard.onChange(blocked => {
     if (blocked) cancelAim();
+    resize();
   });
 
   // ---------- 渲染 ----------
   function resize() {
-    const cw = window.innerWidth, ch = window.innerHeight;
+    const { w: cw, h: ch } = LandscapeGuard.viewport();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
     const scale = Math.min(cw / W, ch / H);
     view = { scale, dpr, cw, ch, offX: (cw - W * scale) / 2, offY: (ch - H * scale) / 2 };
   }
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => requestAnimationFrame(resize));
   resize();
 
   function render() {
