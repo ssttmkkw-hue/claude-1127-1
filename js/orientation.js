@@ -117,14 +117,28 @@
     return { x: cx, y: cy };
   }
 
-  async function requestLandscape() {
+  // ---------- 全屏（微信安卓 XWeb 支持，可盖住顶部标题栏；iPhone 不支持元素全屏） ----------
+  function canFullscreen() {
+    const el = document.documentElement;
+    return !!(el.requestFullscreen || el.webkitRequestFullscreen) &&
+      document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false;
+  }
+  function isFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  /** 必须在用户点击等手势回调里调用 */
+  async function enterFullscreen() {
+    if (isFullscreen()) return true;
     const el = document.documentElement;
     try {
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        const rf = el.requestFullscreen || el.webkitRequestFullscreen;
-        if (rf) await rf.call(el, { navigationUI: 'hide' });
-      }
+      const rf = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (rf) await rf.call(el, { navigationUI: 'hide' });
     } catch (e) { /* 用户拒绝或不支持 */ }
+    return isFullscreen();
+  }
+
+  async function requestLandscape() {
+    await enterFullscreen();
     try {
       await screen.orientation.lock('landscape');
       return true;
@@ -192,6 +206,9 @@
     onChange: fn => listeners.push(fn),
     canLock,
     requestLandscape,
+    canFullscreen,
+    isFullscreen,
+    enterFullscreen,
     viewport,
     toLocal,
   };

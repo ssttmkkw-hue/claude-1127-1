@@ -410,9 +410,25 @@
     if (LandscapeGuard.mode === 'lock' && LandscapeGuard.canLock()) {
       const ok = await LandscapeGuard.requestLandscape();
       toast(ok ? '已全屏并锁定横屏' : '浏览器不支持方向锁定，请手动横屏');
+    } else if (LandscapeGuard.mode !== 'css' && LandscapeGuard.canFullscreen()) {
+      // 微信等无法锁方向的环境：只进全屏（盖住标题栏），方向交给重力感应 + CSS 旋转
+      await LandscapeGuard.enterFullscreen();
     }
     loadLevel(0);
   });
+
+  // 全屏按钮：退出全屏（如安卓返回手势）后可一键回到全屏
+  const fsBtn = $('btn-fs');
+  function syncFsBtn() {
+    fsBtn.hidden = LandscapeGuard.mode === 'css' || !LandscapeGuard.canFullscreen() || LandscapeGuard.isFullscreen();
+  }
+  fsBtn.addEventListener('click', async () => {
+    if (LandscapeGuard.mode === 'lock' && LandscapeGuard.canLock()) await LandscapeGuard.requestLandscape();
+    else await LandscapeGuard.enterFullscreen();
+    syncFsBtn();
+  });
+  document.addEventListener('fullscreenchange', () => { syncFsBtn(); requestAnimationFrame(resize); });
+  document.addEventListener('webkitfullscreenchange', () => { syncFsBtn(); requestAnimationFrame(resize); });
 
   // 竖屏：取消瞄准（游戏循环里也会暂停）
   LandscapeGuard.onChange(blocked => {
@@ -724,6 +740,7 @@
 
   // ---------- 启动 ----------
   LandscapeGuard.init();
+  syncFsBtn();
   document.querySelectorAll('#mode-switch a').forEach(a => a.classList.toggle('active', a.dataset.mode === LandscapeGuard.mode));
   requestAnimationFrame(frame);
 
