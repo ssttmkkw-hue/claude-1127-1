@@ -5,6 +5,27 @@
   <!-- 禁止缩放、铺满刘海屏 -->
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>弹弓大作战</title>
+  <meta name="description" content="拉弓、瞄准、发射！横屏物理闯关小游戏，把绿泡泡怪全部打倒。" />
+
+  <!-- 分享卡片：Open Graph（飞书 / 钉钉 / Telegram / Discord / iMessage / 新版微信部分支持） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="弹弓大作战" />
+  <meta property="og:title" content="弹弓大作战" />
+  <meta property="og:description" content="拉弓、瞄准、发射！横屏物理闯关小游戏，把绿泡泡怪全部打倒。" />
+  <meta property="og:url" content="https://ssttmkkw-hue.github.io/claude-1127-1/" />
+  <meta property="og:image" content="https://ssttmkkw-hue.github.io/claude-1127-1/share.png" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta property="og:image" content="https://ssttmkkw-hue.github.io/claude-1127-1/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ssttmkkw-hue.github.io/claude-1127-1/og.png" />
+  <!-- QQ / QQ 空间读取 schema.org itemprop -->
+  <meta itemprop="name" content="弹弓大作战" />
+  <meta itemprop="description" content="拉弓、瞄准、发射！横屏物理闯关小游戏，把绿泡泡怪全部打倒。" />
+  <meta itemprop="image" content="https://ssttmkkw-hue.github.io/claude-1127-1/share.png" />
+  <link rel="apple-touch-icon" href="share.png" />
 
   <!-- 方案 E：国产浏览器私有 meta（UC / QQ 浏览器旧版 X5 内核），新内核大多已忽略，留着无害 -->
   <meta name="screen-orientation" content="landscape" />
@@ -22,6 +43,8 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- 旧版微信分享时会抓取页面中第一张 ≥300px 的图片作为缩略图 -->
+  <div style="display:none"><img src="share.png" alt="弹弓大作战" width="600" height="600" /></div>
   <!-- 游戏本体 -->
   <div id="app">
     <canvas id="game"></canvas>

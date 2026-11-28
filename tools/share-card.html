@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:var(--w);height:var(--h);overflow:hidden;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+.scene{position:relative;width:100%;height:100%;background:linear-gradient(#5fb6ec,#cdeefe)}
+.hill{position:absolute;border-radius:50% 50% 0 0;background:#9fd8b0;bottom:14%}
+.ground{position:absolute;left:0;right:0;bottom:0;height:14%;background:#8b5e34;border-top:calc(var(--u)*1.6) solid #6bbf59}
+.title{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;letter-spacing:calc(var(--u)*.3);
+  text-shadow:0 calc(var(--u)*.6) 0 #b85c00, 0 0 calc(var(--u)*2) rgba(0,0,0,.2);-webkit-text-stroke:calc(var(--u)*.35) #e07a00}
+svg{position:absolute}
+.cloud{position:absolute;background:#fff;border-radius:50%;opacity:.95}
+</style></head><body><div class="scene" id="s"></div>
+<script>
+const P=new URLSearchParams(location.search), W=+P.get('w'), H=+P.get('h'), sq=W===H;
+document.body.style.setProperty('--w',W+'px');document.body.style.setProperty('--h',H+'px');
+const u=Math.min(W,H)/100;document.body.style.setProperty('--u',u+'px');
+const s=document.getElementById('s');
+const add=h=>s.insertAdjacentHTML('beforeend',h);
+[[-12,52,46],[28,58,38],[68,46,42]].forEach(([l,w,h])=>add(`<div class="hill" style="left:${l}%;width:${w}%;height:${h}%"></div>`));
+[[8,12,9],[70,8,11]].forEach(([l,t,r])=>add(`<div class="cloud" style="left:${l}%;top:${t}%;width:${r*1.8*u}px;height:${r*u}px"></div>`));
+add('<div class="ground"></div>');
+const bird=(x,y,r,c='#e53935')=>`<svg style="left:${x-r*1.3}px;top:${y-r*1.6}px" width="${r*2.6}" height="${r*2.9}" viewBox="${-r*1.3} ${-r*1.6} ${r*2.6} ${r*2.9}">
+<ellipse cx="${-r*.2}" cy="${-r}" rx="${r*.12}" ry="${r*.3}" transform="rotate(-23 ${-r*.2} ${-r})" fill="${c}"/>
+<ellipse cx="${r*.05}" cy="${-r*1.05}" rx="${r*.1}" ry="${r*.26}" transform="rotate(12 ${r*.05} ${-r*1.05})" fill="${c}"/>
+<circle r="${r}" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width="${r*.06}"/>
+<ellipse cx="${-r*.05}" cy="${r*.45}" rx="${r*.55}" ry="${r*.38}" fill="#fff3e0"/>
+<circle cx="${r*.1}" cy="${-r*.2}" r="${r*.27}" fill="#fff"/><circle cx="${r*.55}" cy="${-r*.18}" r="${r*.24}" fill="#fff"/>
+<circle cx="${r*.2}" cy="${-r*.18}" r="${r*.11}" fill="#222"/><circle cx="${r*.62}" cy="${-r*.16}" r="${r*.1}" fill="#222"/>
+<path d="M${r*.6} ${r*.05} L${r*1.2} ${r*.18} L${r*.6} ${r*.35}Z" fill="#ff9800"/></svg>`;
+const mon=(x,y,r)=>`<svg style="left:${x-r*1.2}px;top:${y-r*1.6}px" width="${r*2.4}" height="${r*2.8}" viewBox="${-r*1.2} ${-r*1.6} ${r*2.4} ${r*2.8}">
+<path d="M${-r*.3} ${-r*.8}L${-r*.5} ${-r*1.35}M${r*.3} ${-r*.8}L${r*.5} ${-r*1.35}" stroke="#4e8f2a" stroke-width="${r*.12}"/>
+<circle cx="${-r*.5}" cy="${-r*1.35}" r="${r*.15}" fill="#c6f36a"/><circle cx="${r*.5}" cy="${-r*1.35}" r="${r*.15}" fill="#c6f36a"/>
+<circle r="${r}" fill="#7cc242" stroke="#3f7a1e" stroke-width="${r*.12}"/>
+<ellipse cy="${-r*.1}" rx="${r*.42}" ry="${r*.38}" fill="#fff"/><circle cx="${-r*.08}" cy="${-r*.08}" r="${r*.17}" fill="#222"/>
+<path d="M${-r*.22} ${r*.48} Q0 ${r*.68} ${r*.22} ${r*.48}" stroke="#2f5e14" stroke-width="${r*.08}" fill="none"/></svg>`;
+const g=H*0.86;
+// 结构
+const wood=(x,y,w,h)=>add(`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#c8873e;border:${u*.6}px solid #7a4a1c"></div>`);
+if(sq){
+  add(`<div class="title" style="top:9%;font-size:${u*15}px">弹弓大作战</div>`);
+  add(`<div class="title" style="top:28%;font-size:${u*6}px;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(0,0,0,.3)">横屏物理闯关</div>`);
+  // 弹弓
+  add(`<svg style="left:0;top:0" width="${W}" height="${H}"><path d="M${W*.22} ${g} L${W*.22} ${H*.68} L${W*.17} ${H*.58} M${W*.22} ${H*.68} L${W*.27} ${H*.58}" stroke="#6d3f15" stroke-width="${u*3.2}" stroke-linecap="round" fill="none"/>
+    <path d="M${W*.15} ${H*.83} Q ${W*.45} ${H*.4} ${W*.58} ${H*.5}" stroke="#fff" stroke-width="${u*1.2}" stroke-dasharray="${u*.1} ${u*3}" stroke-linecap="round" fill="none" opacity=".9"/></svg>`);
+  add(bird(W*.22,H*.56,u*9));
+  wood(W*.66,H*.62,u*4,g-H*.62); wood(W*.86,H*.62,u*4,g-H*.62); wood(W*.64,H*.58,u*28,u*4);
+  add(mon(W*.78,g-u*8,u*8)); add(mon(W*.78,H*.58-u*8,u*8));
+}else{
+  add(`<div class="title" style="top:12%;font-size:${u*17}px">弹弓大作战</div>`);
+  add(`<div class="title" style="top:35%;font-size:${u*6}px;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(0,0,0,.3)">拉弓 · 瞄准 · 发射 —— 横屏物理闯关小游戏</div>`);
+  add(`<svg style="left:0;top:0" width="${W}" height="${H}"><path d="M${W*.13} ${g} L${W*.13} ${H*.72} L${W*.11} ${H*.62} M${W*.13} ${H*.72} L${W*.15} ${H*.62}" stroke="#6d3f15" stroke-width="${u*3}" stroke-linecap="round" fill="none"/></svg>`);
+  add(bird(W*.13,H*.6,u*7.5));
+  add(bird(W*.06,g-u*5,u*5,'#fdd835')); 
+  wood(W*.76,H*.7,u*3.5,g-H*.7); wood(W*.88,H*.7,u*3.5,g-H*.7); wood(W*.75,H*.66,u*26,u*3.5);
+  add(mon(W*.83,g-u*6,u*6)); add(mon(W*.83,H*.66-u*6,u*6));
+}
+</script></body></html>
